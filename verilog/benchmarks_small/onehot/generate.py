@@ -18,7 +18,7 @@ endmodule
 
 
 def gen_onehot2bin(nBits):
-    obits = int(math.ceil(math.log2(nBits)))    # calculate output bits
+    obits = max(1, int(math.ceil(math.log2(nBits))))    # calculate output bits
     with open("onehot2bin_%d.v" % (nBits), "w") as f:
         print("""
 module onehot2bin_<n> (input [<n>-1:0] din, output reg [<b>-1:0] dout);
